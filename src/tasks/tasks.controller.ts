@@ -8,7 +8,8 @@ import { ParsePositiveIntPipe } from '../common/parse-positive-int.pipe';
 import { DB } from '../database/database.constants';
 import * as schema from '../database/schema';
 import { ProjectsService } from '../projects/projects.service';
-import { CreateTaskDto, UpdateTaskDto } from './task.dto';
+import type { CreateTaskInput, UpdateTaskInput } from './task.schema';
+import { createTaskSchema, updateTaskSchema } from './task.schema';
 
 @ApiTags('tasks')
 @ApiBearerAuth()
@@ -28,7 +29,7 @@ export class TasksController {
   @Post()
   async create(
     @Param('projectId', ParsePositiveIntPipe) projectId: number,
-    @Body() dto: CreateTaskDto,
+    @Body({ schema: createTaskSchema }) dto: CreateTaskInput,
     @CurrentUser() user: AuthUser,
   ) {
     await this.projects.get(projectId, user.sub);
@@ -40,7 +41,7 @@ export class TasksController {
   async update(
     @Param('projectId', ParsePositiveIntPipe) projectId: number,
     @Param('id', ParsePositiveIntPipe) id: number,
-    @Body() dto: UpdateTaskDto,
+    @Body({ schema: updateTaskSchema }) dto: UpdateTaskInput,
     @CurrentUser() user: AuthUser,
   ) {
     await this.projects.get(projectId, user.sub);

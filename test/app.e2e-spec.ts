@@ -54,6 +54,20 @@ describe('Projects & Tasks API (e2e)', () => {
     expect(done.body.done).toBe(true);
   });
 
+  it('validates task bodies with the Zod schema', async () => {
+    const server = app.getHttpServer();
+    const auth = { Authorization: `Bearer ${token}` };
+    const project = await request(server).post('/projects').set(auth).send({ name: 'Zod check' }).expect(201);
+    const bad = await request(server).post(`/projects/${project.body.id}/tasks`).set(auth).send({ title: '   ' });
+    expect(bad.status).toBe(400);
+    const ok = await request(server)
+      .post(`/projects/${project.body.id}/tasks`)
+      .set(auth)
+      .send({ title: '  Trim me  ' })
+      .expect(201);
+    expect(ok.body.title).toBe('Trim me');
+  });
+
   it('rejects a non-numeric id with the custom pipe', () =>
     request(app.getHttpServer()).get('/projects/abc').set('Authorization', `Bearer ${token}`).expect(400));
 });
