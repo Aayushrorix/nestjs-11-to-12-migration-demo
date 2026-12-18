@@ -3,10 +3,10 @@ import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
 import { eq } from 'drizzle-orm';
 import { NodePgDatabase } from 'drizzle-orm/node-postgres';
-import { DB } from '../database/database.constants';
-import * as schema from '../database/schema';
-import { LoginDto } from './login.dto';
-import { Public } from './public.decorator';
+import { DB } from '../database/database.constants.js';
+import * as schema from '../database/schema.js';
+import { LoginDto } from './login.dto.js';
+import { Public } from './public.decorator.js';
 
 @Controller('auth')
 export class AuthController {

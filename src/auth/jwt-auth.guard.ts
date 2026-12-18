@@ -2,7 +2,7 @@ import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from
 import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
 import { Request } from 'express';
-import { IS_PUBLIC } from './public.decorator';
+import { IS_PUBLIC } from './public.decorator.js';
 
 export interface AuthUser {
   sub: number;

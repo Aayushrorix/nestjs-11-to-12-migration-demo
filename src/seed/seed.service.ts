@@ -1,9 +1,9 @@
 import { Inject, Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import * as bcrypt from 'bcryptjs';
 import { NodePgDatabase } from 'drizzle-orm/node-postgres';
-import { DB } from '../database/database.constants';
-import { DatabaseService } from '../database/database.service';
-import * as schema from '../database/schema';
+import { DB } from '../database/database.constants.js';
+import { DatabaseService } from '../database/database.service.js';
+import * as schema from '../database/schema.js';
 
 export const DEMO_USER = { email: 'demo@example.com', password: 'demo-password' };
 

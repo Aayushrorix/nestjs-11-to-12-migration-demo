@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { HealthIndicatorService } from '@nestjs/terminus';
 import { Pool } from 'pg';
-import { PG_POOL } from '../database/database.constants';
+import { PG_POOL } from '../database/database.constants.js';
 
 @Injectable()
 export class DatabaseHealthIndicator {

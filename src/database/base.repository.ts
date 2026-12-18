@@ -1,7 +1,7 @@
 import { Inject, Optional } from '@nestjs/common';
 import { NodePgDatabase } from 'drizzle-orm/node-postgres';
-import { DB } from './database.constants';
-import * as schema from './schema';
+import { DB } from './database.constants.js';
+import * as schema from './schema.js';
 
 export const AUDIT_LOGGER = Symbol('AUDIT_LOGGER');
 

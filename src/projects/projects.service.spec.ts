@@ -1,11 +1,11 @@
 import { NotFoundException } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
-import { ProjectsRepository } from './projects.repository';
-import { ProjectsService } from './projects.service';
+import { ProjectsRepository } from './projects.repository.js';
+import { ProjectsService } from './projects.service.js';
 
 describe('ProjectsService', () => {
   let service: ProjectsService;
-  const repo = { findAllForOwner: jest.fn(), findOneForOwner: jest.fn(), create: jest.fn() };
+  const repo = { findAllForOwner: vi.fn(), findOneForOwner: vi.fn(), create: vi.fn() };
 
   beforeEach(async () => {
     const moduleRef = await Test.createTestingModule({

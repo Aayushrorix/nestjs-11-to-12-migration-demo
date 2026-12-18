@@ -2,14 +2,14 @@ import { Body, Controller, Get, Inject, NotFoundException, Param, Patch, Post } 
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { and, eq } from 'drizzle-orm';
 import { NodePgDatabase } from 'drizzle-orm/node-postgres';
-import { CurrentUser } from '../auth/current-user.decorator';
-import type { AuthUser } from '../auth/jwt-auth.guard';
-import { ParsePositiveIntPipe } from '../common/parse-positive-int.pipe';
-import { DB } from '../database/database.constants';
-import * as schema from '../database/schema';
-import { ProjectsService } from '../projects/projects.service';
-import type { CreateTaskInput, UpdateTaskInput } from './task.schema';
-import { createTaskSchema, updateTaskSchema } from './task.schema';
+import { CurrentUser } from '../auth/current-user.decorator.js';
+import type { AuthUser } from '../auth/jwt-auth.guard.js';
+import { ParsePositiveIntPipe } from '../common/parse-positive-int.pipe.js';
+import { DB } from '../database/database.constants.js';
+import * as schema from '../database/schema.js';
+import { ProjectsService } from '../projects/projects.service.js';
+import type { CreateTaskInput, UpdateTaskInput } from './task.schema.js';
+import { createTaskSchema, updateTaskSchema } from './task.schema.js';
 
 @ApiTags('tasks')
 @ApiBearerAuth()

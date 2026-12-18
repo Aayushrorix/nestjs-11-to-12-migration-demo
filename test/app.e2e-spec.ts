@@ -1,9 +1,9 @@
 import { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
-import { AppModule } from '../src/app.module';
-import { DEMO_USER } from '../src/seed/seed.service';
-import { setupApp } from '../src/setup-app';
+import { AppModule } from '../src/app.module.js';
+import { DEMO_USER } from '../src/seed/seed.service.js';
+import { setupApp } from '../src/setup-app.js';
 
 describe('Projects & Tasks API (e2e)', () => {
   let app: INestApplication;

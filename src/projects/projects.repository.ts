@@ -1,9 +1,9 @@
 import { Inject, Injectable, Optional } from '@nestjs/common';
 import { and, eq } from 'drizzle-orm';
 import { NodePgDatabase } from 'drizzle-orm/node-postgres';
-import { AUDIT_LOGGER, type AuditLogger, BaseRepository } from '../database/base.repository';
-import { DB } from '../database/database.constants';
-import * as schema from '../database/schema';
+import { AUDIT_LOGGER, type AuditLogger, BaseRepository } from '../database/base.repository.js';
+import { DB } from '../database/database.constants.js';
+import * as schema from '../database/schema.js';
 
 @Injectable()
 export class ProjectsRepository extends BaseRepository {

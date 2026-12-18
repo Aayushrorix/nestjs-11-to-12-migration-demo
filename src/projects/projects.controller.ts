@@ -1,10 +1,10 @@
 import { Body, Controller, Get, Param, Post } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
-import { CurrentUser } from '../auth/current-user.decorator';
-import type { AuthUser } from '../auth/jwt-auth.guard';
-import { ParsePositiveIntPipe } from '../common/parse-positive-int.pipe';
-import { CreateProjectDto } from './project.dto';
-import { ProjectsService } from './projects.service';
+import { CurrentUser } from '../auth/current-user.decorator.js';
+import type { AuthUser } from '../auth/jwt-auth.guard.js';
+import { ParsePositiveIntPipe } from '../common/parse-positive-int.pipe.js';
+import { CreateProjectDto } from './project.dto.js';
+import { ProjectsService } from './projects.service.js';
 
 @ApiTags('projects')
 @ApiBearerAuth()

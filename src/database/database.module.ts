@@ -2,9 +2,9 @@ import { Global, Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { Pool } from 'pg';
-import { DB, PG_POOL } from './database.constants';
-import { DatabaseService } from './database.service';
-import * as schema from './schema';
+import { DB, PG_POOL } from './database.constants.js';
+import { DatabaseService } from './database.service.js';
+import * as schema from './schema.js';
 
 @Global()
 @Module({
