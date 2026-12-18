@@ -1,20 +1,22 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { HealthCheckError, HealthIndicator, HealthIndicatorResult } from '@nestjs/terminus';
+import { HealthIndicatorService } from '@nestjs/terminus';
 import { Pool } from 'pg';
 import { PG_POOL } from '../database/database.constants';
 
 @Injectable()
-export class DatabaseHealthIndicator extends HealthIndicator {
-  constructor(@Inject(PG_POOL) private readonly pool: Pool) {
-    super();
-  }
+export class DatabaseHealthIndicator {
+  constructor(
+    @Inject(PG_POOL) private readonly pool: Pool,
+    private readonly healthIndicatorService: HealthIndicatorService,
+  ) {}
 
-  async isHealthy(key: string): Promise<HealthIndicatorResult> {
+  async isHealthy(key: string) {
+    const indicator = this.healthIndicatorService.check(key);
     try {
       await this.pool.query('SELECT 1');
-      return this.getStatus(key, true);
-    } catch (e) {
-      throw new HealthCheckError('Database check failed', this.getStatus(key, false));
+      return indicator.up();
+    } catch {
+      return indicator.down('Database check failed');
     }
   }
 }
