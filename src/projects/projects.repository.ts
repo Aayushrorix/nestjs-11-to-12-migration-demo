@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable, Optional } from '@nestjs/common';
 import { and, eq } from 'drizzle-orm';
 import { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { AUDIT_LOGGER, type AuditLogger, BaseRepository } from '../database/base.repository';
@@ -7,10 +7,10 @@ import * as schema from '../database/schema';
 
 @Injectable()
 export class ProjectsRepository extends BaseRepository {
-  // Own constructor: relies on the parent's @Optional() marker for AUDIT_LOGGER.
+  // NestJS 12: a subclass with its own constructor must redeclare @Optional().
   constructor(
     @Inject(DB) db: NodePgDatabase<typeof schema>,
-    @Inject(AUDIT_LOGGER) audit?: AuditLogger,
+    @Optional() @Inject(AUDIT_LOGGER) audit?: AuditLogger,
   ) {
     super(db, audit);
   }
