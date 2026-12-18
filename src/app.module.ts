@@ -13,7 +13,7 @@ import { TasksModule } from './tasks/tasks.module';
     ConfigModule.forRoot({
       isGlobal: true,
       validationSchema: envValidationSchema,
-      validationOptions: { abortEarly: true },
+      validationOptions: { libraryOptions: { abortEarly: true } },
     }),
     DatabaseModule,
     SeedModule,
