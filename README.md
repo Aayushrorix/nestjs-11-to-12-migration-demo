@@ -45,4 +45,4 @@ Demo login: `demo@example.com` / `demo-password` (seeded on startup).
 
 ## Blog post
 
-Read the full write-up on the Rorix Technologies blog: https://www.rorixtech.com/blogs
+Read the full write-up on the Rorix Technologies blog: [https://www.rorixtech.com/blogs](https://www.rorixtech.com/blogs/nestjs-11-to-12-migration-a-tested-step-by-step-guide)
